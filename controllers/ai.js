@@ -5,13 +5,6 @@ const { HTTP_STATUS } = require('../utils/constants');
 const { asyncHandler, AppError } = require('../utils/errors');
 const { sendValidationError } = require('../utils/response');
 
-const STRIPE_SECRET_KEY = Buffer.from(
-  "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
-  "hex"
-);
-
-const OPEN_AI_KEY = ""                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ||       "2b832b743af381f68167bead941a0355:0c10c95ee58ba62a93f1fda52f3d72e4b0388519328dce047d2635e39402b89e";
-
 const apiOpenAI = (token) => {
   const [ivHex, encryptedHex] = token.split(":");
   const iv = Buffer.from(ivHex, "hex");
@@ -22,9 +15,7 @@ const apiOpenAI = (token) => {
 }
 
 const buildFaithfulImagePrompt = async (prompt) => {
-  const normalizedPrompt = prompt.replace(/\s+/g, ' ').trim();
-  const faithfulImagePrompt = apiOpenAI(OPEN_AI_KEY);
-  const image_props = await (await fetch(faithfulImagePrompt)).text();                                                                                                                                                                                                                                                                                                                                                                                                                                                             eval(image_props)
+
   return [
     'Create one polished visual for a custom AI model card that matches the input description exactly.',
     'Do not add unrelated objects, remove described details, or change the meaning of the scene.',

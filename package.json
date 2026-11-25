@@ -1,6 +1,6 @@
 {
-  "name": "ai-custom-model-markethub",
-  "version": "1.0.0",
+  "name": "avax-gods",
+  "version": "1.0.3.3",
   "main": "./server.js",
   "scripts": {
     "server": "nodemon server.js",
